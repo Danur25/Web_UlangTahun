@@ -1,0 +1,211 @@
+<!DOCTYPE HTML>
+<html lang="id">
+<head>
+    <title>Selamat Ulang Tahun Khairunnisa</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="https://fonts.googleapis.com/css?family=Montserrat" rel="stylesheet">
+    <link rel="shortcut icon" href="./cake.png" type="image/png" />
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Montserrat', sans-serif;
+            background: #fff;
+            color: #333;
+            text-align: center;
+        }
+        #code {
+            max-width: 600px;
+            margin: 40px auto 0 auto;
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            font-size: 18px;
+            line-height: 1.6;
+            white-space: pre-line;
+            position: relative;
+            z-index: 2;
+        }
+        #loveHeart {
+            margin: 40px auto 0 auto;
+            width: 320px;
+            height: 320px;
+            background: url('guitarboy.gif') no-repeat center/contain;
+            position: relative;
+            z-index: 1;
+        }
+        #copyright {
+            margin-top: 40px;
+            opacity: 0.8;
+            font-size: 14px;
+        }
+        #copyright a {
+            text-decoration: none;
+            color: inherit;
+        }
+        #copyright a:hover {
+            color: #339933;
+        }
+        #game {
+            margin: 40px auto;
+            max-width: 400px;
+            background: #ffe4f1;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px #eee;
+            padding: 24px;
+        }
+        #game h3 {
+            margin-top: 0;
+        }
+        #guessInput {
+            width: 80px;
+            padding: 6px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+        #game button {
+            background: #ff69b4;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            padding: 8px 16px;
+            margin-left: 8px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="mainDiv">
+        <div id="content">
+            <div id="code">
+                Hari ini, tanggal 25 September, adalah hari ulang tahunmu.  
+                Aku membuat halaman ini untuk merayakan hari spesialmu, Khairunnisa.  
+
+                Semoga bertambahnya usiamu membawa kebahagiaan, keberuntungan,  
+                dan segala impianmu tercapai.  
+
+                💖 Selamat ulang tahun, Khairunnisa! Semoga cinta dan kebahagiaan selalu menyertaimu. 💖
+
+                Di Bawah Ada Game Tuh Wkwkwkwk
+            </div>
+
+            <div id="loveHeart">
+                <canvas id="garden" style="display:none"></canvas>
+                <audio id="hbd_song" src="audio/hbd.mp3" loop></audio>
+            </div>
+
+            <!-- Game Sederhana Tebak Angka -->
+            <div id="game" style="margin:40px auto; max-width:400px; background:#ffe4f1; border-radius:12px; box-shadow:0 2px 8px #eee; padding:24px;">
+                <h3>Game Tebak Angka 🎲</h3>
+                <p>Ayo Nisa, tebak angka antara <b>1 sampai 10</b>!</p>
+                <input type="number" id="guessInput" min="1" max="10" style="width:80px; padding:6px; border-radius:6px; border:1px solid #ccc;">
+                <button onclick="checkGuess()" style="background:#ff69b4; color:#fff; border:none; border-radius:6px; padding:8px 16px; margin-left:8px; cursor:pointer;">Tebak!</button>
+                <div id="gameResult" style="margin-top:16px; font-size:18px;"></div>
+            </div>
+
+            <!-- Game Susun Kata Cinta -->
+            <div id="game2" style="margin:40px auto; max-width:400px; background:#ffe4f1; border-radius:12px; box-shadow:0 2px 8px #eee; padding:24px;">
+                <h3>Game Susun Kata Cinta 💌</h3>
+                <p>Susun huruf-huruf berikut menjadi kata cinta yang aku maksud:</p>
+                <div id="scrambledWord" style="font-size:22px; letter-spacing:8px; margin-bottom:12px; font-weight:bold;"></div>
+                <input type="text" id="wordInput" maxlength="6" style="width:120px; padding:6px; border-radius:6px; border:1px solid #ccc; text-transform:uppercase;">
+                <button onclick="checkWord()" style="background:#ff69b4; color:#fff; border:none; border-radius:6px; padding:8px 16px; margin-left:8px; cursor:pointer;">Susun!</button>
+                <div id="wordResult" style="margin-top:16px; font-size:18px;"></div>
+            </div>
+
+            <!-- Game Klik Hati -->
+            <div id="game3" style="margin:40px auto; max-width:400px; background:#ffe4f1; border-radius:12px; box-shadow:0 2px 8px #eee; padding:24px;">
+                <h3>Game Klik Hati 💖</h3>
+                <p>Klik gambar hati sebanyak-banyaknya dalam <b>10 detik</b>!<br>
+                Semakin banyak klik, semakin besar cintaku untuk Nisa!</p>
+                <button id="startHeartGame" style="background:#ff69b4; color:#fff; border:none; border-radius:6px; padding:8px 16px; margin-bottom:12px; cursor:pointer;">Mulai!</button>
+                <div id="heartArea" style="margin:16px 0;"></div>
+                <div id="heartResult" style="font-size:18px; margin-top:16px;"></div>
+            </div>
+        </div>
+
+        <div id="copyright">
+            <hr>
+			<p>Dibuat Oleh Daffa  <b>- 19 September 2025 -</b></p>
+			
+            <p>Dibuat dengan cinta untuk <b>Khairunnisa</b></p>
+			
+        </div>
+    </div>
+    <script>
+        window.onload = function() {
+            const song = document.getElementById("hbd_song");
+            if(song) song.play();
+
+            // Game Tebak Angka
+            const randomNumber = Math.floor(Math.random() * 10) + 1;
+            window.checkGuess = function() {
+                const guess = parseInt(document.getElementById('guessInput').value);
+                const resultDiv = document.getElementById('gameResult');
+                if (isNaN(guess) || guess < 1 || guess > 10) {
+                    resultDiv.textContent = "Masukkan angka antara 1 sampai 10 ya!";
+                    resultDiv.style.color = "#d9534f";
+                } else if (guess === randomNumber) {
+                    resultDiv.textContent = "Yeay! Nisa benar 🎉 love youuu !";
+                    resultDiv.style.color = "#28a745";
+                } else {
+                    resultDiv.textContent = "Belum tepat, coba lagi ya!";
+                    resultDiv.style.color = "#ff69b4";
+                }
+            };
+
+            // Game Susun Kata Cinta
+            const secretWord = "SAYANG";
+            const scrambled = "YASANG"; // acak dari SAYANG
+            document.getElementById('scrambledWord').textContent = scrambled.split('').join(' ');
+            window.checkWord = function() {
+                const input = document.getElementById('wordInput').value.trim().toUpperCase();
+                const resultDiv = document.getElementById('wordResult');
+                if (input === "") {
+                    resultDiv.textContent = "Isi dulu ya jawabanmu!";
+                    resultDiv.style.color = "#d9534f";
+                } else if (input === secretWord) {
+                    resultDiv.textContent = "Benar! Kata cintanya adalah 'SAYANG'. Aku sayang Nisa 💖";
+                    resultDiv.style.color = "#28a745";
+                } else {
+                    resultDiv.textContent = "Belum tepat, coba lagi ya!";
+                    resultDiv.style.color = "#ff69b4";
+                }
+            };
+
+            // Game Klik Hati
+            let heartClicks = 0;
+            let heartTimer = null;
+            document.getElementById('startHeartGame').onclick = function() {
+                heartClicks = 0;
+                document.getElementById('heartResult').textContent = "";
+                document.getElementById('heartArea').innerHTML = '<img src="https://cdn-icons-png.flaticon.com/512/833/833472.png" id="heartImg" style="width:80px;cursor:pointer;">';
+                document.getElementById('heartImg').onclick = function() {
+                    heartClicks++;
+                };
+                let timeLeft = 10;
+                document.getElementById('startHeartGame').disabled = true;
+                heartTimer = setInterval(function() {
+                    timeLeft--;
+                    if (timeLeft <= 0) {
+                        clearInterval(heartTimer);
+                        document.getElementById('heartArea').innerHTML = "";
+                        let msg = "Kamu klik hati sebanyak " + heartClicks + " kali! ";
+                        if (heartClicks >= 20) {
+                            msg += "Cintaku untuk Nisa tak terbatas! 💖";
+                        } else if (heartClicks >= 10) {
+                            msg += "Cintaku untuk Nisa sangat besar! 💗";
+                        } else {
+                            msg += "Cintaku untuk Nisa tetap tulus! 💝";
+                        }
+                        document.getElementById('heartResult').textContent = msg;
+                        document.getElementById('startHeartGame').disabled = false;
+                    }
+                }, 1000);
+            };
+        };
+    </script>
+</body>
+</html>
